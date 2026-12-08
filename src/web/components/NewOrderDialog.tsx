@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ProductView } from '../../core/report';
 import type { NewOrderInput } from '../../core/types';
+import { productName } from '../catalogue';
+import { useLang } from '../i18n';
 
 interface LineDraft {
   sku: string;
@@ -15,6 +17,7 @@ interface NewOrderDialogProps {
 }
 
 export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDialogProps) {
+  const { lang, t } = useLang();
   const firstSku = products[0]?.sku ?? '';
   const [customer, setCustomer] = useState('');
   const [lines, setLines] = useState<LineDraft[]>([{ sku: firstSku, quantity: '1' }]);
@@ -27,16 +30,16 @@ export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDi
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (customer.trim().length === 0) {
-      setProblem('Add a customer name.');
+      setProblem(t('problem.customer'));
       return;
     }
     const parsed = lines.map((line) => ({ sku: line.sku, quantity: Number(line.quantity) }));
     if (parsed.some((line) => !Number.isSafeInteger(line.quantity) || line.quantity <= 0)) {
-      setProblem('Every line needs a whole quantity above zero.');
+      setProblem(t('problem.qty'));
       return;
     }
     if (new Set(parsed.map((line) => line.sku)).size !== parsed.length) {
-      setProblem('Each product can appear only once. Change the quantity instead.');
+      setProblem(t('problem.duplicate'));
       return;
     }
     setProblem(null);
@@ -56,38 +59,42 @@ export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDi
         onClick={(event) => event.stopPropagation()}
       >
         <header className="dialog__head">
-          <h2 id="new-order-title">New order</h2>
-          <button type="button" className="btn btn--quiet btn--small" onClick={onClose} aria-label="Close">
-            Close
+          <h2 id="new-order-title">{t('dialog.new')}</h2>
+          <button type="button" className="btn btn--quiet btn--small" onClick={onClose} aria-label={t('dialog.close')}>
+            {t('dialog.close')}
           </button>
         </header>
 
         <form className="dialog__body" onSubmit={submit}>
           <label className="field">
-            <span className="field__label">Customer</span>
+            <span className="field__label">{t('field.customer')}</span>
             <input
               className="input"
               value={customer}
               autoFocus
-              aria-label="Customer name"
-              placeholder="Who is the order for?"
+              aria-label={t('field.customerAria')}
+              placeholder={t('field.customerPlaceholder')}
               onChange={(event) => setCustomer(event.target.value)}
             />
           </label>
 
           <div className="field">
-            <span className="field__label">Lines</span>
+            <span className="field__label">{t('field.lines')}</span>
             {lines.map((line, index) => (
               <div className="line-row" key={index}>
                 <select
                   className="input"
                   value={line.sku}
-                  aria-label={`Product for line ${index + 1}`}
+                  aria-label={t('line.productAria', { n: index + 1 })}
                   onChange={(event) => updateLine(index, { sku: event.target.value })}
                 >
                   {products.map((product) => (
                     <option key={product.sku} value={product.sku}>
-                      {product.sku} · {product.name} ({product.available} free)
+                      {t('option.product', {
+                        sku: product.sku,
+                        name: productName(product, lang),
+                        n: product.available,
+                      })}
                     </option>
                   ))}
                 </select>
@@ -95,17 +102,17 @@ export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDi
                   className="input input--qty"
                   inputMode="numeric"
                   value={line.quantity}
-                  aria-label={`Quantity for line ${index + 1}`}
+                  aria-label={t('line.qtyAria', { n: index + 1 })}
                   onChange={(event) => updateLine(index, { quantity: event.target.value })}
                 />
                 <button
                   type="button"
                   className="btn btn--quiet btn--small"
-                  aria-label={`Remove line ${index + 1}`}
+                  aria-label={t('line.removeAria', { n: index + 1 })}
                   disabled={lines.length === 1}
                   onClick={() => setLines((current) => current.filter((_, position) => position !== index))}
                 >
-                  Remove
+                  {t('line.remove')}
                 </button>
               </div>
             ))}
@@ -114,7 +121,7 @@ export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDi
               className="btn btn--small"
               onClick={() => setLines((current) => [...current, { sku: firstSku, quantity: '1' }])}
             >
-              Add line
+              {t('line.add')}
             </button>
           </div>
 
@@ -125,9 +132,9 @@ export function NewOrderDialog({ products, busy, onClose, onCreate }: NewOrderDi
           )}
 
           <footer className="dialog__foot">
-            <p className="muted">The order starts as pending. Allocate it to reserve stock.</p>
+            <p className="muted">{t('dialog.foot')}</p>
             <button type="submit" className="btn btn--primary" disabled={busy}>
-              Create order
+              {t('action.create')}
             </button>
           </footer>
         </form>
