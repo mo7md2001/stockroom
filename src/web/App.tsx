@@ -7,42 +7,41 @@ import { NewOrderDialog } from './components/NewOrderDialog';
 import { Orders } from './components/Orders';
 import { Overview } from './components/Overview';
 import { Stock } from './components/Stock';
+import { LANGS, useLang } from './i18n';
+import type { Lang } from './i18n';
 import { useShop } from './useShop';
 
-const TABS = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'orders', label: 'Orders' },
-  { id: 'stock', label: 'Stock' },
-  { id: 'ledger', label: 'Ledger' },
-] as const;
+const TABS = ['overview', 'orders', 'stock', 'ledger'] as const;
 
-type TabId = (typeof TABS)[number]['id'];
-
-const HEADINGS: Record<TabId, { title: string; sub: string }> = {
-  overview: {
-    title: 'Today at the desk',
-    sub: 'What needs picking, what needs restocking, and what the stock is worth.',
-  },
-  orders: {
-    title: 'Orders',
-    sub: 'Allocate stock against an order, ship what is allocated, cancel what is not shipping.',
-  },
-  stock: {
-    title: 'Stock',
-    sub: 'On hand, reserved and free units for every SKU, with restock in one click.',
-  },
-  ledger: {
-    title: 'Ledger',
-    sub: 'The full movement log behind every stock number.',
-  },
-};
+type TabId = (typeof TABS)[number];
 
 function readTab(): TabId {
   const hash = window.location.hash.replace('#', '');
-  return TABS.some((option) => option.id === hash) ? (hash as TabId) : 'overview';
+  return TABS.find((id) => id === hash) ?? 'overview';
+}
+
+function LanguageSwitch() {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div className="lang" role="group" aria-label={t('app.langLabel')}>
+      {LANGS.map((option: Lang) => (
+        <button
+          key={option}
+          type="button"
+          className={`lang__btn${lang === option ? ' lang__btn--active' : ''}`}
+          aria-pressed={lang === option}
+          data-testid={`lang-${option}`}
+          onClick={() => setLang(option)}
+        >
+          {option === 'ar' ? t('app.langAr') : t('app.langEn')}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export function App({ client }: { client?: ShopClient }) {
+  const { t } = useLang();
   const shopClient = useMemo(() => client ?? createClient(), [client]);
   const { snapshot, error, busy, run, dismissError } = useShop(shopClient);
   const [tab, setTab] = useState<TabId>(readTab);
@@ -67,37 +66,40 @@ export function App({ client }: { client?: ShopClient }) {
         <div className="topbar__inner">
           <div className="brand">
             <span className="brand__mark" aria-hidden="true" />
-            <span className="brand__name">Stockroom</span>
-            <span className="brand__tag">fulfilment desk</span>
+            <span className="brand__name">{t('app.brandName')}</span>
+            <span className="brand__tag">{t('app.brandTag')}</span>
           </div>
-          <nav className="tabs" aria-label="Sections">
-            {TABS.map((option) => (
+          <nav className="tabs" aria-label={t('nav.label')}>
+            {TABS.map((id) => (
               <button
-                key={option.id}
+                key={id}
                 type="button"
-                className={`tab${tab === option.id ? ' tab--active' : ''}`}
-                aria-current={tab === option.id ? 'page' : undefined}
-                onClick={() => go(option.id)}
+                className={`tab${tab === id ? ' tab--active' : ''}`}
+                aria-current={tab === id ? 'page' : undefined}
+                data-testid={`tab-${id}`}
+                title={t(`nav.hint.${id}`)}
+                onClick={() => go(id)}
               >
-                {option.label}
-                {option.id === 'orders' && snapshot && snapshot.metrics.openOrders > 0 && (
+                {t(`nav.${id}`)}
+                {id === 'orders' && snapshot && snapshot.metrics.openOrders > 0 && (
                   <span className="tab__count">{snapshot.metrics.openOrders}</span>
                 )}
-                {option.id === 'stock' && snapshot && snapshot.metrics.lowStockCount > 0 && (
+                {id === 'stock' && snapshot && snapshot.metrics.lowStockCount > 0 && (
                   <span className="tab__count tab__count--warn">{snapshot.metrics.lowStockCount}</span>
                 )}
               </button>
             ))}
           </nav>
+          <LanguageSwitch />
         </div>
       </header>
 
       <main className="main">
         <div className="page-head">
           <div className="page-head__text">
-            <p className="eyebrow">Fulfilment desk</p>
-            <h1>{HEADINGS[tab].title}</h1>
-            <p className="page-head__sub">{HEADINGS[tab].sub}</p>
+            <p className="eyebrow">{t('app.brandName')}</p>
+            <h1>{t(`head.${tab}.title`)}</h1>
+            <p className="page-head__sub">{t(`head.${tab}.sub`)}</p>
           </div>
           <div className="page-head__actions">
             <button
@@ -106,7 +108,7 @@ export function App({ client }: { client?: ShopClient }) {
               onClick={() => setDialogOpen(true)}
               disabled={!snapshot}
             >
-              New order
+              {t('app.newOrder')}
             </button>
             <button
               type="button"
@@ -114,27 +116,28 @@ export function App({ client }: { client?: ShopClient }) {
               onClick={() => void run('reset', () => shopClient.reset())}
               disabled={busy !== null}
             >
-              Reset sample data
+              {t('app.reset')}
             </button>
           </div>
         </div>
 
         {error && (
           <div className="banner" role="alert">
-            <span>{error}</span>
+            <span>{error.code ? t(`error.${error.code}`) : error.message || t('app.errorFallback')}</span>
             <button type="button" className="btn btn--small btn--quiet" onClick={dismissError}>
-              Dismiss
+              {t('app.dismiss')}
             </button>
           </div>
         )}
 
-        {!snapshot && !error && <p className="empty">Loading the fulfilment desk.</p>}
+        {!snapshot && !error && <p className="empty">{t('app.loading')}</p>}
 
         {snapshot && tab === 'overview' && (
           <Overview
             snapshot={snapshot}
             busy={busy}
             onRestock={(sku, quantity) => void run(`restock:${sku}`, () => shopClient.restock(sku, quantity))}
+            onNavigate={go}
           />
         )}
         {snapshot && tab === 'orders' && (
@@ -165,10 +168,9 @@ export function App({ client }: { client?: ShopClient }) {
         )}
 
         <footer className="foot">
-          <p>Demo build with sample data. No real customers, orders or stock.</p>
+          <p>{t('foot.demo')}</p>
           <p>
-            <a href="https://github.com/mo7md2001/stockroom">Source on GitHub</a> · TypeScript, React, Node and
-            Vitest
+            <a href="https://github.com/mo7md2001/stockroom">{t('foot.source')}</a> · {t('foot.stack')}
           </p>
         </footer>
       </main>
