@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { formatMoney } from '../../core/money';
 import type { Snapshot } from '../../core/report';
+import { productName } from '../catalogue';
+import { money } from '../format';
+import { useLang } from '../i18n';
 
 interface StockProps {
   snapshot: Snapshot;
@@ -17,6 +19,7 @@ function RestockControl({
   busy: string | null;
   onRestock: (sku: string, quantity: number) => void;
 }) {
+  const { t } = useLang();
   const [value, setValue] = useState('10');
   const quantity = Number(value);
   const valid = Number.isSafeInteger(quantity) && quantity > 0;
@@ -35,41 +38,43 @@ function RestockControl({
         className="input input--qty"
         inputMode="numeric"
         value={value}
-        aria-label={`Restock quantity for ${sku}`}
+        aria-label={t('restock.qtyAria', { sku })}
         onChange={(event) => setValue(event.target.value)}
       />
       <button
         type="submit"
         className="btn btn--small"
         disabled={!valid || busy !== null}
-        aria-label={`Add stock for ${sku}`}
+        aria-label={t('restock.addAria', { sku })}
       >
-        Add
+        {t('action.add')}
       </button>
     </form>
   );
 }
 
 export function Stock({ snapshot, busy, onRestock }: StockProps) {
+  const { lang, t } = useLang();
   const [query, setQuery] = useState('');
   const needle = query.trim().toLowerCase();
   const products = snapshot.products.filter(
     (product) =>
       needle.length === 0 ||
       product.name.toLowerCase().includes(needle) ||
-      product.sku.toLowerCase().includes(needle),
+      product.sku.toLowerCase().includes(needle) ||
+      productName(product, lang).toLowerCase().includes(needle),
   );
 
   return (
     <section className="panel">
       <header className="panel__head">
-        <h2>Catalogue and stock</h2>
+        <h2>{t('stock.head')}</h2>
         <input
           className="input"
           type="search"
-          placeholder="Filter by name or SKU"
+          placeholder={t('search.stock')}
           value={query}
-          aria-label="Filter products"
+          aria-label={t('search.stockAria')}
           onChange={(event) => setQuery(event.target.value)}
         />
       </header>
@@ -77,33 +82,33 @@ export function Stock({ snapshot, busy, onRestock }: StockProps) {
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">SKU</th>
-              <th scope="col">Product</th>
+              <th scope="col">{t('col.sku')}</th>
+              <th scope="col">{t('col.product')}</th>
               <th scope="col" className="num">
-                Price
+                {t('col.price')}
               </th>
               <th scope="col" className="num">
-                On hand
+                {t('col.onHand')}
               </th>
               <th scope="col" className="num">
-                Reserved
+                {t('col.reserved')}
               </th>
               <th scope="col" className="num">
-                Free
+                {t('col.free')}
               </th>
               <th scope="col" className="num">
-                Reorder at
+                {t('col.reorder')}
               </th>
-              <th scope="col">State</th>
-              <th scope="col">Restock</th>
+              <th scope="col">{t('col.state')}</th>
+              <th scope="col">{t('col.restock')}</th>
             </tr>
           </thead>
           <tbody>
             {products.map((product) => (
               <tr key={product.sku} data-testid={`stock-row-${product.sku}`}>
                 <td className="mono">{product.sku}</td>
-                <td>{product.name}</td>
-                <td className="num mono">{formatMoney(product.priceMinor)}</td>
+                <td>{productName(product, lang)}</td>
+                <td className="num mono">{money(product.priceMinor, lang)}</td>
                 <td className="num mono" data-testid={`on-hand-${product.sku}`}>
                   {product.onHand}
                 </td>
@@ -112,9 +117,9 @@ export function Stock({ snapshot, busy, onRestock }: StockProps) {
                 <td className="num mono">{product.reorderPoint}</td>
                 <td>
                   {product.lowStock ? (
-                    <span className="pill pill--warn">Low</span>
+                    <span className="pill pill--warn">{t('state.low')}</span>
                   ) : (
-                    <span className="pill pill--ok">OK</span>
+                    <span className="pill pill--ok">{t('state.ok')}</span>
                   )}
                 </td>
                 <td>
@@ -125,7 +130,7 @@ export function Stock({ snapshot, busy, onRestock }: StockProps) {
             {products.length === 0 && (
               <tr>
                 <td colSpan={9} className="empty">
-                  No product matches that filter.
+                  {t('stock.empty')}
                 </td>
               </tr>
             )}
