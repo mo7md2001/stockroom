@@ -1,5 +1,6 @@
 import type { OrderStatus } from '../../core/types';
 import { statusLabel } from '../format';
+import { useLang } from '../i18n';
 
 const tone: Record<OrderStatus, string> = {
   pending: 'neutral',
@@ -10,5 +11,6 @@ const tone: Record<OrderStatus, string> = {
 };
 
 export function StatusPill({ status }: { status: OrderStatus }) {
-  return <span className={`pill pill--${tone[status]}`}>{statusLabel[status]}</span>;
+  const { lang } = useLang();
+  return <span className={`pill pill--${tone[status]}`}>{statusLabel(status, lang)}</span>;
 }
