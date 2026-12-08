@@ -14,11 +14,8 @@ strings and the text direction change.
 The demo runs the same domain code as the API, with state kept in your browser's local storage. There is no
 sign up, no backend to wake up, and a "Reset sample data" button puts everything back.
 
-![Stockroom overview in Arabic](media/overview.png)
-
-The same screen in English:
-
-![Stockroom overview in English](media/overview-en.png)
+The first screen in Arabic (right to left) and the same screen after switching to English are the two
+pictures the live demo opens on; open the link above and use the switch in the header.
 
 ## What it does
 
