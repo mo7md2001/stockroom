@@ -5,12 +5,20 @@
 A stock and order fulfilment console for a small online store. Place an order, allocate it against real
 stock, ship what is allocated, and trace every stock number back to the movement that changed it.
 
+The interface is Arabic first, right to left, with an English version behind a switch in the header (and a
+`?lang=en` link for each one). Both languages run the same domain code and the same components; only the
+strings and the text direction change.
+
 **Live demo:** https://mo7md2001.github.io/stockroom/
 
 The demo runs the same domain code as the API, with state kept in your browser's local storage. There is no
 sign up, no backend to wake up, and a "Reset sample data" button puts everything back.
 
-![Stockroom overview](media/overview.png)
+![Stockroom overview in Arabic](media/overview.png)
+
+The same screen in English:
+
+![Stockroom overview in English](media/overview-en.png)
 
 ## What it does
 
@@ -19,6 +27,9 @@ sign up, no backend to wake up, and a "Reset sample data" button puts everything
   allocation, ship an allocated order, or cancel one.
 - **Stock**: on hand, reserved and free units for every SKU with one click restocking.
 - **Ledger**: the append only movement log behind every number on the other tabs.
+
+The first screen explains the system before it shows numbers: what the console does, the four steps of the
+flow (order, reserve, ship, ledger entry), and a card per section saying where it goes.
 
 ## The rules the code actually enforces
 
@@ -38,6 +49,18 @@ These are the parts worth reading, all in `src/core/inventory.ts`:
   by running real domain operations, so the sample data set has to balance too.
 - **Money is integer minor units.** Prices are piasters, never floats. Line totals are integer arithmetic and
   formatting is deterministic.
+
+## Two languages, one build
+
+- `src/web/i18n.tsx` holds both dictionaries in one typed object. The Arabic dictionary is typed as
+  `Record<MessageKey, string>` over the English keys, so a missing translation is a type error, not a bug found
+  in the browser.
+- `LangProvider` reads `?lang`, then `localStorage`, then falls back to Arabic, and writes `lang`/`dir` on the
+  page so the whole layout mirrors.
+- The stylesheet uses logical properties only (`margin-inline`, `border-inline-start`, `text-align: end`), so
+  there is no separate RTL stylesheet to drift out of sync.
+- The domain keeps English audit notes in the ledger (that is the record), and the UI rebuilds the sentence
+  in the reader's language from the movement type, so an Arabic reader never gets an English ledger.
 
 ## Structure
 
@@ -66,7 +89,7 @@ a JSON file on the server, `localStorage` in the browser.
 
 ```bash
 npm install
-npm test            # 48 tests
+npm test            # 52 tests
 npm run typecheck
 npm run dev         # UI on http://localhost:5173/stockroom/
 npm run server      # API on http://localhost:4000
@@ -79,14 +102,15 @@ To point the UI at the API instead of local storage, set `VITE_API_BASE=http://l
 
 ## Tests
 
-`npm test` runs 48 tests with Vitest:
+`npm test` runs 52 tests with Vitest:
 
 - **Domain rules (31)**: allocation, oversell guards, partial allocation and top up, fulfilment, cancellation,
   restocking, order creation, immutability, ledger balance, snapshot metrics.
 - **API (9)**: real HTTP requests against an Express server on an ephemeral port, including two concurrent
   allocations of the same order (one wins, one gets a 400) and a JSON 404 for unknown routes.
-- **UI (4)**: React Testing Library against the real app with the local client: dashboard totals, allocate then
-  ship, restock, and creating an order from the dialog.
+- **UI (8)**: React Testing Library against the real app with the local client: dashboard totals, the
+  explaining first screen, allocate then ship, restock, creating an order from the dialog, the ledger in
+  Arabic, the Arabic default with an rtl page, and switching to English while the choice is remembered.
 - **Clients (4)**: local storage persistence and reset, error messages, HTTP snapshot parsing and API errors.
 
 CI runs typecheck, tests and the production build on every push (`.github/workflows/ci.yml`).
