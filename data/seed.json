@@ -1,0 +1,469 @@
+{
+  "products": [
+    {
+      "sku": "NB-01",
+      "name": "A5 Dot Grid Notebook",
+      "priceMinor": 18500,
+      "currency": "EGP",
+      "onHand": 38,
+      "reserved": 0,
+      "reorderPoint": 10
+    },
+    {
+      "sku": "PN-02",
+      "name": "Brass Fountain Pen",
+      "priceMinor": 74000,
+      "currency": "EGP",
+      "onHand": 9,
+      "reserved": 0,
+      "reorderPoint": 4
+    },
+    {
+      "sku": "CD-03",
+      "name": "Cedar Candle 220g",
+      "priceMinor": 32000,
+      "currency": "EGP",
+      "onHand": 22,
+      "reserved": 0,
+      "reorderPoint": 8
+    },
+    {
+      "sku": "MG-04",
+      "name": "Stoneware Mug",
+      "priceMinor": 21000,
+      "currency": "EGP",
+      "onHand": 30,
+      "reserved": 4,
+      "reorderPoint": 12
+    },
+    {
+      "sku": "TT-05",
+      "name": "Linen Tote Bag",
+      "priceMinor": 45000,
+      "currency": "EGP",
+      "onHand": 14,
+      "reserved": 1,
+      "reorderPoint": 6
+    },
+    {
+      "sku": "WL-06",
+      "name": "Leather Card Wallet",
+      "priceMinor": 88000,
+      "currency": "EGP",
+      "onHand": 3,
+      "reserved": 3,
+      "reorderPoint": 5
+    },
+    {
+      "sku": "ST-07",
+      "name": "Desk Organiser Set",
+      "priceMinor": 56000,
+      "currency": "EGP",
+      "onHand": 10,
+      "reserved": 0,
+      "reorderPoint": 4
+    },
+    {
+      "sku": "GF-08",
+      "name": "Gift Wrap Kit",
+      "priceMinor": 12000,
+      "currency": "EGP",
+      "onHand": 18,
+      "reserved": 0,
+      "reorderPoint": 20
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_a0030",
+      "reference": "SO-1007",
+      "customer": "Hana M.",
+      "placedAt": "2026-12-07T13:24:00.000Z",
+      "status": "pending",
+      "lines": [
+        {
+          "sku": "MG-04",
+          "quantity": 6,
+          "allocated": 0,
+          "unitPriceMinor": 21000
+        }
+      ],
+      "allocatedAt": null,
+      "fulfilledAt": null,
+      "cancelledAt": null
+    },
+    {
+      "id": "ord_a0029",
+      "reference": "SO-1006",
+      "customer": "Omar F.",
+      "placedAt": "2026-12-07T13:12:00.000Z",
+      "status": "pending",
+      "lines": [
+        {
+          "sku": "GF-08",
+          "quantity": 6,
+          "allocated": 0,
+          "unitPriceMinor": 12000
+        },
+        {
+          "sku": "NB-01",
+          "quantity": 1,
+          "allocated": 0,
+          "unitPriceMinor": 18500
+        }
+      ],
+      "allocatedAt": null,
+      "fulfilledAt": null,
+      "cancelledAt": null
+    },
+    {
+      "id": "ord_a0024",
+      "reference": "SO-1005",
+      "customer": "Karim T.",
+      "placedAt": "2026-12-07T11:48:00.000Z",
+      "status": "cancelled",
+      "lines": [
+        {
+          "sku": "PN-02",
+          "quantity": 1,
+          "allocated": 0,
+          "unitPriceMinor": 74000
+        },
+        {
+          "sku": "TT-05",
+          "quantity": 2,
+          "allocated": 0,
+          "unitPriceMinor": 45000
+        }
+      ],
+      "allocatedAt": "2026-12-07T12:24:00.000Z",
+      "fulfilledAt": null,
+      "cancelledAt": "2026-12-07T13:00:00.000Z"
+    },
+    {
+      "id": "ord_a0022",
+      "reference": "SO-1004",
+      "customer": "Mariam S.",
+      "placedAt": "2026-12-07T11:12:00.000Z",
+      "status": "partially_allocated",
+      "lines": [
+        {
+          "sku": "WL-06",
+          "quantity": 5,
+          "allocated": 3,
+          "unitPriceMinor": 88000
+        }
+      ],
+      "allocatedAt": "2026-12-07T11:36:00.000Z",
+      "fulfilledAt": null,
+      "cancelledAt": null
+    },
+    {
+      "id": "ord_a0019",
+      "reference": "SO-1003",
+      "customer": "Youssef A.",
+      "placedAt": "2026-12-07T10:24:00.000Z",
+      "status": "allocated",
+      "lines": [
+        {
+          "sku": "MG-04",
+          "quantity": 4,
+          "allocated": 4,
+          "unitPriceMinor": 21000
+        },
+        {
+          "sku": "TT-05",
+          "quantity": 1,
+          "allocated": 1,
+          "unitPriceMinor": 45000
+        }
+      ],
+      "allocatedAt": "2026-12-07T11:00:00.000Z",
+      "fulfilledAt": null,
+      "cancelledAt": null
+    },
+    {
+      "id": "ord_a0014",
+      "reference": "SO-1002",
+      "customer": "Salma K.",
+      "placedAt": "2026-12-07T09:00:00.000Z",
+      "status": "fulfilled",
+      "lines": [
+        {
+          "sku": "CD-03",
+          "quantity": 3,
+          "allocated": 3,
+          "unitPriceMinor": 32000
+        },
+        {
+          "sku": "ST-07",
+          "quantity": 1,
+          "allocated": 1,
+          "unitPriceMinor": 56000
+        }
+      ],
+      "allocatedAt": "2026-12-07T09:36:00.000Z",
+      "fulfilledAt": "2026-12-07T10:12:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "ord_a0009",
+      "reference": "SO-1001",
+      "customer": "Nour H.",
+      "placedAt": "2026-12-07T07:36:00.000Z",
+      "status": "fulfilled",
+      "lines": [
+        {
+          "sku": "NB-01",
+          "quantity": 2,
+          "allocated": 2,
+          "unitPriceMinor": 18500
+        },
+        {
+          "sku": "CD-03",
+          "quantity": 1,
+          "allocated": 1,
+          "unitPriceMinor": 32000
+        }
+      ],
+      "allocatedAt": "2026-12-07T08:12:00.000Z",
+      "fulfilledAt": "2026-12-07T08:48:00.000Z",
+      "cancelledAt": null
+    }
+  ],
+  "movements": [
+    {
+      "id": "mov_a0028",
+      "at": "2026-12-07T12:48:00.000Z",
+      "sku": "TT-05",
+      "deltaOnHand": 0,
+      "deltaReserved": -2,
+      "reason": "release",
+      "orderId": "ord_a0024",
+      "note": "Released 2 from SO-1005"
+    },
+    {
+      "id": "mov_a0027",
+      "at": "2026-12-07T12:36:00.000Z",
+      "sku": "PN-02",
+      "deltaOnHand": 0,
+      "deltaReserved": -1,
+      "reason": "release",
+      "orderId": "ord_a0024",
+      "note": "Released 1 from SO-1005"
+    },
+    {
+      "id": "mov_a0026",
+      "at": "2026-12-07T12:12:00.000Z",
+      "sku": "TT-05",
+      "deltaOnHand": 0,
+      "deltaReserved": 2,
+      "reason": "allocation",
+      "orderId": "ord_a0024",
+      "note": "Reserved 2 for SO-1005"
+    },
+    {
+      "id": "mov_a0025",
+      "at": "2026-12-07T12:00:00.000Z",
+      "sku": "PN-02",
+      "deltaOnHand": 0,
+      "deltaReserved": 1,
+      "reason": "allocation",
+      "orderId": "ord_a0024",
+      "note": "Reserved 1 for SO-1005"
+    },
+    {
+      "id": "mov_a0023",
+      "at": "2026-12-07T11:24:00.000Z",
+      "sku": "WL-06",
+      "deltaOnHand": 0,
+      "deltaReserved": 3,
+      "reason": "allocation",
+      "orderId": "ord_a0022",
+      "note": "Reserved 3 for SO-1004"
+    },
+    {
+      "id": "mov_a0021",
+      "at": "2026-12-07T10:48:00.000Z",
+      "sku": "TT-05",
+      "deltaOnHand": 0,
+      "deltaReserved": 1,
+      "reason": "allocation",
+      "orderId": "ord_a0019",
+      "note": "Reserved 1 for SO-1003"
+    },
+    {
+      "id": "mov_a0020",
+      "at": "2026-12-07T10:36:00.000Z",
+      "sku": "MG-04",
+      "deltaOnHand": 0,
+      "deltaReserved": 4,
+      "reason": "allocation",
+      "orderId": "ord_a0019",
+      "note": "Reserved 4 for SO-1003"
+    },
+    {
+      "id": "mov_a0018",
+      "at": "2026-12-07T10:00:00.000Z",
+      "sku": "ST-07",
+      "deltaOnHand": -1,
+      "deltaReserved": -1,
+      "reason": "fulfilment",
+      "orderId": "ord_a0014",
+      "note": "Shipped 1 on SO-1002"
+    },
+    {
+      "id": "mov_a0017",
+      "at": "2026-12-07T09:48:00.000Z",
+      "sku": "CD-03",
+      "deltaOnHand": -3,
+      "deltaReserved": -3,
+      "reason": "fulfilment",
+      "orderId": "ord_a0014",
+      "note": "Shipped 3 on SO-1002"
+    },
+    {
+      "id": "mov_a0016",
+      "at": "2026-12-07T09:24:00.000Z",
+      "sku": "ST-07",
+      "deltaOnHand": 0,
+      "deltaReserved": 1,
+      "reason": "allocation",
+      "orderId": "ord_a0014",
+      "note": "Reserved 1 for SO-1002"
+    },
+    {
+      "id": "mov_a0015",
+      "at": "2026-12-07T09:12:00.000Z",
+      "sku": "CD-03",
+      "deltaOnHand": 0,
+      "deltaReserved": 3,
+      "reason": "allocation",
+      "orderId": "ord_a0014",
+      "note": "Reserved 3 for SO-1002"
+    },
+    {
+      "id": "mov_a0013",
+      "at": "2026-12-07T08:36:00.000Z",
+      "sku": "CD-03",
+      "deltaOnHand": -1,
+      "deltaReserved": -1,
+      "reason": "fulfilment",
+      "orderId": "ord_a0009",
+      "note": "Shipped 1 on SO-1001"
+    },
+    {
+      "id": "mov_a0012",
+      "at": "2026-12-07T08:24:00.000Z",
+      "sku": "NB-01",
+      "deltaOnHand": -2,
+      "deltaReserved": -2,
+      "reason": "fulfilment",
+      "orderId": "ord_a0009",
+      "note": "Shipped 2 on SO-1001"
+    },
+    {
+      "id": "mov_a0011",
+      "at": "2026-12-07T08:00:00.000Z",
+      "sku": "CD-03",
+      "deltaOnHand": 0,
+      "deltaReserved": 1,
+      "reason": "allocation",
+      "orderId": "ord_a0009",
+      "note": "Reserved 1 for SO-1001"
+    },
+    {
+      "id": "mov_a0010",
+      "at": "2026-12-07T07:48:00.000Z",
+      "sku": "NB-01",
+      "deltaOnHand": 0,
+      "deltaReserved": 2,
+      "reason": "allocation",
+      "orderId": "ord_a0009",
+      "note": "Reserved 2 for SO-1001"
+    },
+    {
+      "id": "mov_a0008",
+      "at": "2026-12-07T07:24:00.000Z",
+      "sku": "GF-08",
+      "deltaOnHand": 18,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 18 units"
+    },
+    {
+      "id": "mov_a0007",
+      "at": "2026-12-07T07:12:00.000Z",
+      "sku": "ST-07",
+      "deltaOnHand": 11,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 11 units"
+    },
+    {
+      "id": "mov_a0006",
+      "at": "2026-12-07T07:00:00.000Z",
+      "sku": "WL-06",
+      "deltaOnHand": 3,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 3 units"
+    },
+    {
+      "id": "mov_a0005",
+      "at": "2026-12-07T06:48:00.000Z",
+      "sku": "TT-05",
+      "deltaOnHand": 14,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 14 units"
+    },
+    {
+      "id": "mov_a0004",
+      "at": "2026-12-07T06:36:00.000Z",
+      "sku": "MG-04",
+      "deltaOnHand": 30,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 30 units"
+    },
+    {
+      "id": "mov_a0003",
+      "at": "2026-12-07T06:24:00.000Z",
+      "sku": "CD-03",
+      "deltaOnHand": 26,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 26 units"
+    },
+    {
+      "id": "mov_a0002",
+      "at": "2026-12-07T06:12:00.000Z",
+      "sku": "PN-02",
+      "deltaOnHand": 9,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 9 units"
+    },
+    {
+      "id": "mov_a0001",
+      "at": "2026-12-07T06:00:00.000Z",
+      "sku": "NB-01",
+      "deltaOnHand": 40,
+      "deltaReserved": 0,
+      "reason": "restock",
+      "orderId": null,
+      "note": "Received 40 units"
+    }
+  ],
+  "counters": {
+    "orders": 7
+  }
+}
