@@ -38,7 +38,7 @@
     if (el && el.textContent.trim() !== 'رَفِيف') el.textContent = 'رَفِيف';
   }
   document.addEventListener('DOMContentLoaded', fix);
-  try { new MutationObserver(fix).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
+  [0, 400, 1200, 2500].forEach(function(t){ setTimeout(fix, t); });
 })();
 </script>
 </body>
